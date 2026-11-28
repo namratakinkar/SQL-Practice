@@ -908,5 +908,144 @@ ON Manager_Table.Department_Id = Department_Table.Department_Id;
 
 
 -- =====================================================
+-- Example 10 :- HOSTEL_TABLE AND ROOM_TABLE
+-- JOIN COMMANDS
+-- =====================================================
+
+
+-- STEP 1 :- CREATE HOSTEL TABLE
+
+CREATE TABLE Hostel_Table(
+    Hostel_Id INT,
+    Student_Name VARCHAR(50),
+    Room_Id INT
+);
+
+
+-- STEP 2 :- DISPLAY HOSTEL TABLE
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 3 :- INSERT VALUES INTO HOSTEL TABLE
+
+INSERT INTO Hostel_Table(Hostel_Id, Student_Name, Room_Id)
+VALUES
+(1, 'Rahul', 101),
+(2, 'Priya', 102),
+(3, 'Amit', 103),
+(4, 'Neha', 104),
+(5, 'Vikas', 105);
+
+
+-- STEP 4 :- DISPLAY HOSTEL RECORDS
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 5 :- CREATE ROOM TABLE
+
+CREATE TABLE Room_Table(
+    Room_Id INT,
+    Room_Type VARCHAR(50),
+    Room_Fees INT
+);
+
+
+-- STEP 6 :- DISPLAY ROOM TABLE
+
+SELECT * FROM Room_Table;
+
+
+-- STEP 7 :- INSERT VALUES INTO ROOM TABLE
+
+INSERT INTO Room_Table(Room_Id, Room_Type, Room_Fees)
+VALUES
+(101, 'Single Sharing', 8000),
+(102, 'Double Sharing', 6000),
+(103, 'Triple Sharing', 5000),
+(104, 'Single Sharing', 8500),
+(105, 'Double Sharing', 6500);
+
+
+-- STEP 8 :- DISPLAY ROOM RECORDS
+
+SELECT * FROM Room_Table;
+
+
+-- =====================================================
+-- STEP 9 :- LEFT JOIN
+-- Returns all records from Left Table
+-- =====================================================
+
+SELECT
+    Hostel_Table.Hostel_Id,
+    Hostel_Table.Student_Name,
+    Hostel_Table.Room_Id,
+    Room_Table.Room_Id,
+    Room_Table.Room_Type,
+    Room_Table.Room_Fees
+FROM Hostel_Table
+LEFT JOIN Room_Table
+ON Hostel_Table.Room_Id = Room_Table.Room_Id;
+
+
+-- =====================================================
+-- STEP 10 :- RIGHT JOIN
+-- Returns all records from Right Table
+-- =====================================================
+
+SELECT
+    Hostel_Table.Hostel_Id,
+    Hostel_Table.Student_Name,
+    Hostel_Table.Room_Id,
+    Room_Table.Room_Id,
+    Room_Table.Room_Type,
+    Room_Table.Room_Fees
+FROM Hostel_Table
+RIGHT JOIN Room_Table
+ON Hostel_Table.Room_Id = Room_Table.Room_Id;
+
+
+-- =====================================================
+-- STEP 11 :- INNER JOIN
+-- Returns Matching Records From Both Tables
+-- =====================================================
+
+SELECT
+    Hostel_Table.Hostel_Id,
+    Hostel_Table.Student_Name,
+    Hostel_Table.Room_Id,
+    Room_Table.Room_Id,
+    Room_Table.Room_Type,
+    Room_Table.Room_Fees
+FROM Hostel_Table
+INNER JOIN Room_Table
+ON Hostel_Table.Room_Id = Room_Table.Room_Id;
+
+
+-- =====================================================
+-- STEP 12 :- FULL OUTER JOIN
+-- Returns All Records From Both Tables
+-- =====================================================
+
+SELECT
+    Hostel_Table.Hostel_Id,
+    Hostel_Table.Student_Name,
+    Hostel_Table.Room_Id,
+    Room_Table.Room_Id,
+    Room_Table.Room_Type,
+    Room_Table.Room_Fees
+FROM Hostel_Table
+FULL OUTER JOIN Room_Table
+ON Hostel_Table.Room_Id = Room_Table.Room_Id;
+
+
+-- =====================================================
+-- END OF HOSTEL AND ROOM JOIN EXAMPLE
+-- =====================================================
+
+
+-- =====================================================
 -- END OF HOSPITAL AND HOSPITAL_DOCTOR TABLE EXAMPLE
 -- =====================================================
