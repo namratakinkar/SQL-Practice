@@ -2749,3 +2749,206 @@ DROP TABLE Manager_Details;
 -- =====================================================
 
 
+-- =====================================================
+-- Example 18 :- HOSTEL TABLE
+-- DDL AND DML COMMANDS
+-- =====================================================
+
+
+-- STEP 1 :- CREATE TABLE
+
+CREATE TABLE Hostel_Table(
+    Hostel_Id INT,
+    Student_Name VARCHAR(50),
+    Age INT,
+    Room_Number INT,
+    Fees INT
+);
+
+
+-- STEP 2 :- DISPLAY TABLE
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 3 :- INSERT VALUES
+
+INSERT INTO Hostel_Table(Hostel_Id, Student_Name, Age, Room_Number, Fees)
+VALUES
+(301, 'Rahul', 20, 101, 5000),
+(302, 'Priya', 21, 102, 5500),
+(303, 'Amit', 22, 103, 6000),
+(304, 'Sneha', 19, 104, 4500),
+(305, 'Rohit', 23, 105, 6500);
+
+
+-- STEP 4 :- DISPLAY INSERTED RECORDS
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 5 :- UPDATE STUDENT FEES
+
+UPDATE Hostel_Table
+SET Fees = 7000
+WHERE Hostel_Id = 305;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 6 :- UPDATE ROOM NUMBER
+
+UPDATE Hostel_Table
+SET Room_Number = 110
+WHERE Hostel_Id = 302;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 7 :- UPDATE STUDENT AGE
+
+UPDATE Hostel_Table
+SET Age = 23
+WHERE Hostel_Id = 303;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 8 :- UPDATE STUDENT NAME
+
+UPDATE Hostel_Table
+SET Student_Name = 'Vikash'
+WHERE Hostel_Id = 304;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 9 :- DELETE STUDENT RECORD
+
+DELETE FROM Hostel_Table
+WHERE Hostel_Id = 302;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 10 :- ADD NEW COLUMN (CITY)
+
+ALTER TABLE Hostel_Table
+ADD COLUMN City VARCHAR(50);
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 11 :- DISPLAY TABLE
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 12 :- UPDATE CITY (BHOPAL)
+
+UPDATE Hostel_Table
+SET City = 'Bhopal'
+WHERE Hostel_Id = 304;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 13 :- UPDATE CITY (INDORE)
+
+UPDATE Hostel_Table
+SET City = 'Indore'
+WHERE Hostel_Id = 305;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 14 :- UPDATE CITY (MUMBAI)
+
+UPDATE Hostel_Table
+SET City = 'Mumbai'
+WHERE Hostel_Id = 303;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 15 :- UPDATE CITY (DELHI)
+
+UPDATE Hostel_Table
+SET City = 'Delhi'
+WHERE Hostel_Id = 301;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 16 :- RENAME COLUMN AGE TO STUDENT_AGE
+
+ALTER TABLE Hostel_Table
+RENAME COLUMN Age TO Student_Age;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 17 :- RENAME COLUMN ROOM_NUMBER TO HOSTEL_ROOM_NUMBER
+
+ALTER TABLE Hostel_Table
+RENAME COLUMN Room_Number TO Hostel_Room_Number;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 18 :- RENAME COLUMN FEES TO HOSTEL_FEES
+
+ALTER TABLE Hostel_Table
+RENAME COLUMN Fees TO Hostel_Fees;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 19 :- ALTER COLUMN STUDENT_NAME DATA TYPE
+
+ALTER TABLE Hostel_Table
+ALTER COLUMN Student_Name TYPE VARCHAR(100);
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 20 :- ALTER COLUMN CITY DATA TYPE
+
+ALTER TABLE Hostel_Table
+ALTER COLUMN City TYPE VARCHAR(100);
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 21 :- DROP CITY COLUMN
+
+ALTER TABLE Hostel_Table
+DROP COLUMN City;
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 22 :- RENAME TABLE
+
+ALTER TABLE Hostel_Table
+RENAME TO Hostel_Details;
+
+SELECT * FROM Hostel_Details;
+
+
+-- STEP 23 :- TRUNCATE TABLE
+
+TRUNCATE TABLE Hostel_Details;
+
+SELECT * FROM Hostel_Details;
+
+
+-- STEP 24 :- DROP TABLE
+
+DROP TABLE Hostel_Details;
+
+
+-- =====================================================
+-- END OF HOSTEL TABLE EXAMPLE
+-- =====================================================
+
