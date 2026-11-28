@@ -1516,5 +1516,155 @@ WHERE Manager_Name LIKE '%aks%';
 
 
 -- =====================================================
+-- Example 14 :- HOSTEL TABLE
+-- DDL, DML AND DQL COMMANDS
+-- =====================================================
+
+
+-- STEP 1 :- CREATE TABLE
+
+CREATE TABLE Hostel_Table(
+    Hostel_Id INT,
+    Student_Name VARCHAR(50),
+    Age INT,
+    Room_Number INT,
+    Fees INT,
+    City VARCHAR(50)
+);
+
+
+-- STEP 2 :- DISPLAY TABLE
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 3 :- INSERT VALUES INTO TABLE
+
+INSERT INTO Hostel_Table(Hostel_Id, Student_Name, Age, Room_Number, Fees, City)
+VALUES
+(301, 'Rahul', 20, 101, 5000, 'Indore'),
+(302, 'Priya', 21, 102, 5500, 'Bhopal'),
+(303, 'Amit', 22, 103, 6000, 'Delhi'),
+(304, 'Sneha', 19, 104, 4500, 'Mumbai'),
+(305, 'Shubham', 23, 105, 6500, 'Pune'),
+(306, 'David', 20, 106, 5000, 'Delhi'),
+(307, 'Sagar', 22, 107, 5500, 'Mumbai'),
+(308, 'Yash', 21, 108, 4500, 'Pune'),
+(309, 'Purvi', 19, 109, 5000, 'Gwalior'),
+(310, 'Sakshi', 23, 110, 6000, 'Gujarat');
+
+
+-- STEP 4 :- DISPLAY INSERTED RECORDS
+
+SELECT * FROM Hostel_Table;
+
+
+-- =====================================================
+-- STEP 5 :- LIKE OPERATOR (STARTS WITH)
+-- =====================================================
+
+-- LIKE OPERATOR (R%) :- NAME STARTS WITH R
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE 'R%';
+
+
+-- NAME STARTS WITH P
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE 'P%';
+
+
+-- NAME STARTS WITH S
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE 'S%';
+
+
+-- NAME STARTS WITH D
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE 'D%';
+
+
+-- NAME STARTS WITH A
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE 'A%';
+
+
+-- =====================================================
+-- STEP 6 :- LIKE OPERATOR (ENDS WITH)
+-- =====================================================
+
+-- LIKE OPERATOR (%l) :- NAME ENDS WITH l
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%l';
+
+
+-- NAME ENDS WITH a
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%a';
+
+
+-- NAME ENDS WITH t
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%t';
+
+
+-- NAME ENDS WITH h
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%h';
+
+
+-- NAME ENDS WITH i
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%i';
+
+
+-- =====================================================
+-- STEP 7 :- LIKE OPERATOR (SUBSTRING)
+-- =====================================================
+
+-- LIKE OPERATOR (%hu%) :- NAME CONTAINS hu
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%hu%';
+
+
+-- NAME CONTAINS ah
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%ah%';
+
+
+-- NAME CONTAINS ag
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%ag%';
+
+
+-- NAME CONTAINS ur
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%ur%';
+
+
+-- NAME CONTAINS ak
+
+SELECT * FROM Hostel_Table
+WHERE Student_Name LIKE '%ak%';
+
+
+-- =====================================================
+-- END OF HOSTEL TABLE AND LIKE OPERATOR EXAMPLE
+-- =====================================================
+
+-- =====================================================
 -- END OF SHOP TABLE EXAMPLE
 -- =====================================================
