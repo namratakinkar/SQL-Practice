@@ -492,6 +492,126 @@ ON Manager_Table.Department_Id =
 
 
 
+-- =====================================================
+-- Example :- HOSTEL AND ROOM TABLE
+-- PRIMARY KEY, FOREIGN KEY AND INNER JOIN
+-- =====================================================
+
+
+-- STEP 1 :- CREATE HOSTEL TABLE
+
+CREATE TABLE Hostel_Table(
+    Hostel_Id INT PRIMARY KEY,           -- PRIMARY KEY
+    Student_Name VARCHAR(50),
+    Age INT,
+    Room_Id INT,                         -- FOREIGN KEY
+    Fees INT,
+    City VARCHAR(50)
+);
+
+-- Hostel_Id :- Primary Key
+-- Room_Id :- Foreign Key
+-- Hostel_Id uniquely identifies each student.
+
+
+-- STEP 2 :- DISPLAY HOSTEL TABLE
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 3 :- INSERT VALUES INTO HOSTEL TABLE
+
+INSERT INTO Hostel_Table
+(Hostel_Id, Student_Name, Age, Room_Id, Fees, City)
+VALUES
+(301, 'Rahul', 20, 101, 5000, 'Indore'),
+(302, 'Priya', 21, 102, 5500, 'Bhopal'),
+(303, 'Amit', 22, 103, 6000, 'Delhi'),
+(304, 'Sneha', 19, 104, 4500, 'Mumbai'),
+(305, 'Shubham', 23, 105, 6500, 'Pune'),
+(306, 'David', 20, 104, 5000, 'Delhi');
+
+
+-- STEP 4 :- DISPLAY HOSTEL RECORDS
+
+SELECT * FROM Hostel_Table;
+
+
+-- STEP 5 :- CREATE ROOM TABLE
+
+CREATE TABLE Room_Table(
+    Room_Id INT PRIMARY KEY,             -- PRIMARY KEY
+    Room_Type VARCHAR(50),
+    Room_Fees INT,
+    Room_Floor INT,
+    Room_Capacity INT
+);
+
+-- Room_Id :- Primary Key
+-- It uniquely identifies each room.
+
+
+-- STEP 6 :- DISPLAY ROOM TABLE
+
+SELECT * FROM Room_Table;
+
+
+-- STEP 7 :- INSERT VALUES INTO ROOM TABLE
+
+INSERT INTO Room_Table
+(Room_Id, Room_Type, Room_Fees, Room_Floor, Room_Capacity)
+VALUES
+(101, 'Single Sharing', 8000, 1, 1),
+(102, 'Double Sharing', 6000, 2, 2),
+(103, 'Triple Sharing', 5000, 3, 3),
+(104, 'Single Sharing', 8500, 1, 1),
+(105, 'Double Sharing', 6500, 2, 2);
+
+
+-- STEP 8 :- DISPLAY ROOM RECORDS
+
+SELECT * FROM Room_Table;
+
+
+-- STEP 9 :- ADD FOREIGN KEY CONSTRAINT
+
+ALTER TABLE Hostel_Table
+ADD CONSTRAINT fk_room
+FOREIGN KEY (Room_Id)
+REFERENCES Room_Table(Room_Id);
+
+-- Room_Id in Hostel_Table :- Foreign Key
+-- Room_Id in Room_Table :- Primary Key
+-- Foreign Key connects both tables.
+
+
+-- STEP 10 :- INNER JOIN
+
+SELECT
+    Hostel_Table.Hostel_Id,
+    Hostel_Table.Student_Name,
+    Hostel_Table.Age,
+    Hostel_Table.Room_Id,
+    Hostel_Table.Fees,
+    Hostel_Table.City,
+    Room_Table.Room_Id,
+    Room_Table.Room_Type,
+    Room_Table.Room_Fees,
+    Room_Table.Room_Floor,
+    Room_Table.Room_Capacity
+
+FROM Hostel_Table
+
+INNER JOIN Room_Table
+
+ON Hostel_Table.Room_Id =
+   Room_Table.Room_Id;
+
+
+-- =====================================================
+-- END OF HOSTEL AND ROOM TABLE EXAMPLE
+-- =====================================================
+
 
 -- =====================================================
 -- END OF SUBJECT TABLE EXAMPLE
