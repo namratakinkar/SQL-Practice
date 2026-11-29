@@ -2748,6 +2748,7 @@ DROP TABLE Manager_Details;
 -- END OF MANAGER TABLE EXAMPLE
 -- =====================================================
 
+-- ________________________________________________________________________________________________________
 
 -- =====================================================
 -- Example 18 :- HOSTEL TABLE
@@ -2952,3 +2953,211 @@ DROP TABLE Hostel_Details;
 -- END OF HOSTEL TABLE EXAMPLE
 -- =====================================================
 
+-- ____________________________________________________________________________________________________________________
+
+-- =====================================================
+-- Example 19 :- ISSUED BOOKS TABLE
+-- DDL AND DML COMMANDS
+-- =====================================================
+
+
+-- =====================================================
+-- STEP 1 :- CREATE ISSUED_BOOKS TABLE (DDL)
+-- =====================================================
+
+CREATE TABLE issued_books(
+    issue_id INT PRIMARY KEY,
+    book_id INT,
+    student_name VARCHAR(50),
+    return_date DATE,
+    status VARCHAR(50)
+);
+
+-- PRIMARY KEY :- issue_id
+-- CANDIDATE KEY :- issue_id
+-- issue_id uniquely identifies each issued book record.
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 2 :- INSERT DATA INTO ISSUED_BOOKS TABLE (DML)
+-- =====================================================
+
+INSERT INTO issued_books(issue_id, book_id, student_name, return_date, status)
+VALUES
+(1, 101, 'Rahul Sharma', '2026-12-05', 'Issued'),
+(2, 102, 'Priya Verma', '2026-12-07', 'Issued'),
+(3, 103, 'Amit Kumar', '2026-12-10', 'Returned'),
+(4, 104, 'Neha Singh', '2026-12-12', 'Issued'),
+(5, 105, 'Pooja Patel', '2026-12-15', 'Returned');
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 3 :- UPDATE STUDENT NAME (DML)
+-- =====================================================
+
+UPDATE issued_books
+SET student_name = 'Diya Patel'
+WHERE issue_id = 2;
+
+-- DISPLAY UPDATED RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 4 :- UPDATE RETURN DATE (DML)
+-- =====================================================
+
+UPDATE issued_books
+SET return_date = '2026-12-04'
+WHERE issue_id = 1;
+
+-- DISPLAY UPDATED RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 5 :- UPDATE STATUS (DML)
+-- =====================================================
+
+UPDATE issued_books
+SET status = 'Issued'
+WHERE issue_id = 2;
+
+-- DISPLAY UPDATED RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 6 :- DELETE RECORD (DML)
+-- =====================================================
+
+DELETE FROM issued_books
+WHERE issue_id = 1;
+
+-- DISPLAY REMAINING RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 7 :- ADD NEW COLUMN (DDL)
+-- =====================================================
+
+ALTER TABLE issued_books
+ADD COLUMN copies_available INT;
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 8 :- UPDATE COPIES AVAILABLE (DML)
+-- =====================================================
+
+UPDATE issued_books
+SET copies_available = 10
+WHERE issue_id = 2;
+
+UPDATE issued_books
+SET copies_available = 13
+WHERE issue_id = 3;
+
+UPDATE issued_books
+SET copies_available = 15
+WHERE issue_id = 4;
+
+UPDATE issued_books
+SET copies_available = 18
+WHERE issue_id = 5;
+
+-- DISPLAY UPDATED RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 9 :- RENAME COLUMN (DDL)
+-- =====================================================
+
+ALTER TABLE issued_books
+RENAME COLUMN student_name TO name;
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 10 :- MODIFY COLUMN DATA TYPE (DDL)
+-- =====================================================
+
+ALTER TABLE issued_books
+ALTER COLUMN status TYPE VARCHAR(100);
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 11 :- DROP COLUMN (DDL)
+-- =====================================================
+
+ALTER TABLE issued_books
+DROP COLUMN copies_available;
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 12 :- RENAME TABLE (DDL)
+-- =====================================================
+
+ALTER TABLE issued_books
+RENAME TO issued_books_details;
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books_details;
+
+
+-- =====================================================
+-- STEP 13 :- TRUNCATE TABLE (DDL)
+-- =====================================================
+
+TRUNCATE TABLE issued_books_details;
+
+-- DISPLAY ALL RECORDS
+-- TABLE STRUCTURE REMAINS BUT ALL RECORDS ARE DELETED.
+
+SELECT * FROM issued_books_details;
+
+
+-- =====================================================
+-- STEP 14 :- DROP TABLE (DDL)
+-- =====================================================
+
+DROP TABLE issued_books_details;
+
+-- TABLE DELETED SUCCESSFULLY
+-- TABLE STRUCTURE AND DATA BOTH ARE DELETED.
+
+
+-- =====================================================
+-- END OF ISSUED_BOOKS TABLE PROJECT
+-- =====================================================
+-- __________________________________________________________________________________________________________
