@@ -906,6 +906,7 @@ ON Manager_Table.Department_Id = Department_Table.Department_Id;
 -- END OF MANAGER AND DEPARTMENT JOIN EXAMPLE
 -- =====================================================
 
+-- _______________________________________________________________________________________________________
 
 -- =====================================================
 -- Example 10 :- HOSTEL_TABLE AND ROOM_TABLE
@@ -1045,7 +1046,193 @@ ON Hostel_Table.Room_Id = Room_Table.Room_Id;
 -- END OF HOSTEL AND ROOM JOIN EXAMPLE
 -- =====================================================
 
+-- ___________________________________________________________________________________________________
+
 
 -- =====================================================
--- END OF HOSPITAL AND HOSPITAL_DOCTOR TABLE EXAMPLE
+-- Example 11 :- BOOKS AND ISSUED_BOOKS
+-- JOIN COMMANDS
 -- =====================================================
+
+
+-- =====================================================
+-- STEP 1 :- CREATE BOOKS TABLE (DDL COMMAND)
+-- =====================================================
+
+CREATE TABLE books(
+    book_id INT PRIMARY KEY,
+    title VARCHAR(50),
+    auther VARCHAR(50),
+    category VARCHAR(50),
+    copies_available INT
+);
+
+-- PRIMARY KEY :- book_id
+-- book_id uniquely identifies each book.
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM books;
+
+
+-- =====================================================
+-- STEP 2 :- INSERT DATA INTO BOOKS TABLE (DML COMMAND)
+-- =====================================================
+
+INSERT INTO books(book_id, title, auther, category, copies_available)
+VALUES
+(101, 'Harry Potter', 'J.K. Rowling', 'Fantasy', 10),
+(102, 'The Hobbit', 'J.R.R. Tolkien', 'Adventure', 8),
+(103, 'Wings of Fire', 'A.P.J. Abdul Kalam', 'Biography', 12),
+(104, 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Finance', 15),
+(105, 'The Alchemist', 'Paulo Coelho', 'Fiction', 7);
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM books;
+
+
+-- =====================================================
+-- STEP 3 :- CREATE ISSUED_BOOKS TABLE (DDL COMMAND)
+-- =====================================================
+
+CREATE TABLE issued_books(
+    issue_id INT PRIMARY KEY,
+    book_id INT,
+    student_name VARCHAR(50),
+    return_date DATE,
+    status VARCHAR(50),
+
+    -- FOREIGN KEY :- book_id
+    -- REFERENCES :- books(book_id)
+
+    FOREIGN KEY (book_id)
+    REFERENCES books(book_id)
+);
+
+-- PRIMARY KEY :- issue_id
+-- FOREIGN KEY :- book_id
+-- issue_id uniquely identifies each issued book record.
+-- book_id connects issued_books with books table.
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 4 :- INSERT DATA INTO ISSUED_BOOKS TABLE
+-- (DML COMMAND)
+-- =====================================================
+
+INSERT INTO issued_books(issue_id, book_id, student_name, return_date, status)
+VALUES
+(1, 101, 'Rahul Sharma', '2026-12-05', 'Issued'),
+(2, 102, 'Priya Verma', '2026-12-07', 'Issued'),
+(3, 103, 'Amit Kumar', '2026-12-10', 'Returned'),
+(4, 104, 'Neha Singh', '2026-12-12', 'Issued'),
+(5, 105, 'Pooja Patel', '2026-12-15', 'Returned');
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 5 :- LEFT JOIN
+-- =====================================================
+
+-- LEFT JOIN :- Returns all records from the left table
+-- and matching records from the right table.
+
+SELECT
+    books.book_id,
+    books.title,
+    books.auther,
+    books.category,
+    books.copies_available,
+    issued_books.issue_id,
+    issued_books.book_id,
+    issued_books.student_name,
+    issued_books.return_date,
+    issued_books.status
+FROM books
+LEFT JOIN issued_books
+ON books.book_id = issued_books.book_id;
+
+
+-- =====================================================
+-- STEP 6 :- RIGHT JOIN
+-- =====================================================
+
+-- RIGHT JOIN :- Returns all records from the right table
+-- and matching records from the left table.
+
+SELECT
+    books.book_id,
+    books.title,
+    books.auther,
+    books.category,
+    books.copies_available,
+    issued_books.issue_id,
+    issued_books.book_id,
+    issued_books.student_name,
+    issued_books.return_date,
+    issued_books.status
+FROM books
+RIGHT JOIN issued_books
+ON books.book_id = issued_books.book_id;
+
+
+-- =====================================================
+-- STEP 7 :- INNER JOIN
+-- =====================================================
+
+-- INNER JOIN :- Returns only matching records
+-- from both tables.
+
+SELECT
+    books.book_id,
+    books.title,
+    books.auther,
+    books.category,
+    books.copies_available,
+    issued_books.issue_id,
+    issued_books.book_id,
+    issued_books.student_name,
+    issued_books.return_date,
+    issued_books.status
+FROM books
+INNER JOIN issued_books
+ON books.book_id = issued_books.book_id;
+
+
+-- =====================================================
+-- STEP 8 :- FULL OUTER JOIN
+-- =====================================================
+
+-- FULL OUTER JOIN :- Returns all records from both tables.
+-- Matching records are combined.
+-- Non-matching records contain NULL values.
+
+SELECT
+    books.book_id,
+    books.title,
+    books.auther,
+    books.category,
+    books.copies_available,
+    issued_books.issue_id,
+    issued_books.book_id,
+    issued_books.student_name,
+    issued_books.return_date,
+    issued_books.status
+FROM books
+FULL OUTER JOIN issued_books
+ON books.book_id = issued_books.book_id;
+
+
+-- =====================================================
+-- END OF LIBRARY MANAGEMENT SYSTEM
+-- =====================================================
+
+-- _________________________________________________________________________________________________
