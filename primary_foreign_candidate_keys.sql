@@ -614,6 +614,141 @@ ON Hostel_Table.Room_Id =
 
 
 -- =====================================================
--- END OF SUBJECT TABLE EXAMPLE
+-- Example :- BOOKS AND ISSUED_BOOKS TABLE
+-- PRIMARY KEY, FOREIGN KEY AND INNER JOIN
 -- =====================================================
+
+
+-- =====================================================
+-- STEP 1 :- CREATE BOOKS TABLE (DDL COMMAND)
+-- =====================================================
+
+CREATE TABLE books(
+    book_id INT PRIMARY KEY,
+    isbn VARCHAR(20) UNIQUE NOT NULL,
+    title VARCHAR(50),
+    auther VARCHAR(50),
+    category VARCHAR(50),
+    copies_available INT
+);
+
+-- PRIMARY KEY :- book_id
+-- CANDIDATE KEY :- book_id, isbn
+-- isbn :- UNIQUE AND NOT NULL
+-- PRIMARY KEY is selected from Candidate Keys.
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM books;
+
+
+-- =====================================================
+-- STEP 2 :- INSERT DATA INTO BOOKS TABLE (DML COMMAND)
+-- =====================================================
+
+INSERT INTO books(book_id, isbn, title, auther, category, copies_available)
+VALUES
+(101, 'ISBN001', 'Harry Potter', 'J.K. Rowling', 'Fantasy', 10),
+(102, 'ISBN002', 'The Hobbit', 'J.R.R. Tolkien', 'Adventure', 8),
+(103, 'ISBN003', 'Wings of Fire', 'A.P.J. Abdul Kalam', 'Biography', 12),
+(104, 'ISBN004', 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Finance', 15),
+(105, 'ISBN005', 'The Alchemist', 'Paulo Coelho', 'Fiction', 7);
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM books;
+
+
+-- =====================================================
+-- STEP 3 :- CREATE ISSUED_BOOKS TABLE (DDL COMMAND)
+-- =====================================================
+
+CREATE TABLE issued_books(
+    issue_id INT PRIMARY KEY,
+    book_id INT,
+    student_name VARCHAR(50),
+    return_date DATE,
+    status VARCHAR(50),
+
+    CONSTRAINT fk_book
+    FOREIGN KEY (book_id)
+    REFERENCES books(book_id)
+);
+
+-- PRIMARY KEY :- issue_id
+-- CANDIDATE KEY :- issue_id
+-- FOREIGN KEY :- book_id
+-- REFERENCES :- books(book_id)
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 4 :- INSERT DATA INTO ISSUED_BOOKS TABLE
+-- (DML COMMAND)
+-- =====================================================
+
+INSERT INTO issued_books(issue_id, book_id, student_name, return_date, status)
+VALUES
+(1, 101, 'Rahul Sharma', '2026-12-05', 'Issued'),
+(2, 102, 'Priya Verma', '2026-12-07', 'Issued'),
+(3, 103, 'Amit Kumar', '2026-12-10', 'Returned'),
+(4, 104, 'Neha Singh', '2026-12-12', 'Issued'),
+(5, 105, 'Pooja Patel', '2026-12-15', 'Returned');
+
+-- DISPLAY ALL RECORDS
+
+SELECT * FROM issued_books;
+
+
+-- =====================================================
+-- STEP 5 :- INNER JOIN
+-- =====================================================
+
+-- INNER JOIN :- Returns only matching records
+-- from both tables.
+
+SELECT
+    books.book_id,
+    books.isbn,
+    books.title,
+    books.auther,
+    books.category,
+    books.copies_available,
+    issued_books.issue_id,
+    issued_books.book_id,
+    issued_books.student_name,
+    issued_books.return_date,
+    issued_books.status
+
+FROM books
+
+INNER JOIN issued_books
+
+ON books.book_id = issued_books.book_id;
+
+
+-- =====================================================
+-- PRIMARY KEY, CANDIDATE KEY AND FOREIGN KEY SUMMARY
+-- =====================================================
+
+-- BOOKS TABLE
+-- PRIMARY KEY :- book_id
+-- CANDIDATE KEY :- book_id, isbn
+
+-- ISSUED_BOOKS TABLE
+-- PRIMARY KEY :- issue_id
+-- CANDIDATE KEY :- issue_id
+-- FOREIGN KEY :- book_id
+
+-- RELATIONSHIP :-
+-- books.book_id = issued_books.book_id
+
+-- =====================================================
+-- END OF BOOKS AND ISSUED_BOOKS TABLE
+-- =====================================================
+
+
 
